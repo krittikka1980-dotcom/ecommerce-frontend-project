@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini Amazon - Cart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand"><a href="index.html" style="text-decoration:none;color:inherit">← Back</a></div>
+    <div class="search-cart">
+      <div>My Cart</div>
+      <a href="index.html" class="cart-link">Continue Shopping</a>
+    </div>
+  </header>
+
+  <main style="padding:20px">
+    <section id="cartArea"></section>
+    <section id="checkoutArea" style="margin-top:20px"></section>
+  </main>
+
+  <script>
+    function loadCart(){return JSON.parse(localStorage.getItem('miniCart')||'[]')}
+    function saveCart(c){localStorage.setItem('miniCart',JSON.stringify(c))}
+    function renderCart(){
+      const cart=loadCart(); const area=document.getElementById('cartArea');
+      if(!cart.length){area.innerHTML='<div class="card"><h3>Your cart is empty</h3><p>Add items from home page.</p></div>'; document.getElementById('checkoutArea').innerHTML=''; return}
+      area.innerHTML=cart.map((it,idx)=>`
+        <div class="card" style="display:flex;gap:12px;align-items:center">
+          <img src="${it.img}" alt="${it.title}" style="width:120px;height:80px;object-fit:cover;border-radius:6px" />
+          <div style="flex:1">
+            <h3 style="margin-bottom:6px">${it.title}</h3>
+            <div style="color:#9fb7c6">Price: ₹ ${it.price}</div>
+            <div style="margin-top:8px">
+              Qty:
+              <button class="btn" onclick="changeQty(${idx},-1)">-</button>
+              <span style="padding:0 8px">${it.qty}</span>
+              <button class="btn" onclick="changeQty(${idx},1)">+</button>
+              <button class="btn" style="margin-left:12px;background:#ff4d4f;color:#fff" onclick="removeItem(${idx})">Remove</button>
+            </div>
+          </div>
+          <div style="font-weight:700;color:#00d4ff">₹ ${it.price * it.qty}</div>
+        </div>
+      `).join('');
+      renderCheckout(cart);
+    }
+    function changeQty(index,delta){let cart=loadCart(); cart[index].qty=Math.max(1,(cart[index].qty||1)+delta); saveCart(cart); renderCart(); updateParentBadge()}
+    function removeItem(index){let cart=loadCart(); cart.splice(index,1); saveCart(cart); renderCart(); updateParentBadge()}
+    function renderCheckout(cart){const area=document.getElementById('checkoutArea'); const subtotal=cart.reduce((s,i)=>s + i.price * i.qty,0); area.innerHTML=`<div class="card" style="padding:16px"><h3>Order Summary</h3><p>Items: ${cart.length}</p><p>Subtotal: ₹ ${subtotal}</p><button class="add" onclick="checkout()">Checkout</button><button class="details" style="margin-left:10px" onclick="clearCart()">Clear Cart</button></div>`}
+    function clearCart(){ if(confirm('Clear cart?')){ saveCart([]); renderCart(); updateParentBadge(); } }
+    function checkout(){ alert('Checkout simulated. Thank you!'); saveCart([]); renderCart(); updateParentBadge(); }
+    function updateParentBadge(){ try{opener && opener.updateCartBadge && opener.updateCartBadge(); }catch(e){}; localStorage.setItem('miniCart', localStorage.getItem('miniCart')); }
+    document.addEventListener('DOMContentLoaded',()=> renderCart());
+  </script>
+</body>
+</html>

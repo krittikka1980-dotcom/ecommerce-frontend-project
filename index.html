@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini Amazon - 12 Products</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">Mini<span>Amazon</span></div>
+    <div class="search-cart">
+      <input id="searchInput" type="search" placeholder="Search products..." />
+      <a href="cart.html" class="cart-link">
+        Cart <span id="cartCount" class="badge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Welcome to Mini Amazon</h1>
+      <p>12 premium demo items — add to cart, view cart, persistent with localStorage.</p>
+    </section>
+
+    <section class="products-wrapper">
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+  </main>
+
+  <div id="productModal" class="modal">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <img id="modalImage" src="" alt="product" />
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <div class="price-row">
+        <strong id="modalPrice"></strong>
+        <label>Qty:
+          <input id="modalQty" type="number" min="1" value="1" />
+        </label>
+      </div>
+      <button id="modalAddBtn" class="add-to-cart">Add to cart</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
